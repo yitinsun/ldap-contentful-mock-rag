@@ -1,0 +1,30 @@
+[
+  {
+    "timestamp": "2026-12-13T02:43:37Z",
+    "stage": "TESTING",
+    "action_taken": "mvn -q test in backend/ exited 0. JaCoCo bundle line ratio 0.8664383561643836 (253 covered, 39 missed) from backend/target/site/jacoco/jacoco.csv.",
+    "upstream_dependency": "specs/greenfield/TESTING_PLAN.md",
+    "rationale": "The plan requires a green suite and a line ratio of at least 0.80. Tests used doubles and did not call OpenAI, PostgreSQL, or MySQL."
+  },
+  {
+    "timestamp": "2026-12-13T23:55:23Z",
+    "stage": "TESTING",
+    "action_taken": "mvn clean test in backend/ exited 0. JaCoCo bundle line ratio 0.863636363636364 (247 covered, 39 missed) from backend/target/site/jacoco/jacoco.csv.",
+    "upstream_dependency": "specs/greenfield/TESTING_PLAN.md",
+    "rationale": "The plan requires a green suite and a line ratio of at least 0.80 on the current tree, including the MySQL query fix and the .env import. Tests used doubles and did not call OpenAI, PostgreSQL, or MySQL."
+  },
+  {
+    "timestamp": "2026-12-14T23:05:00Z",
+    "stage": "FRONTEND",
+    "action_taken": "The page now shows one panel. It opens on the dialogue panel, with an immediate switch to a store panel that uses the forest and parchment style.",
+    "upstream_dependency": "specs/brownfield/refactor-ui.md",
+    "rationale": "The brownfield note replaces the two-column layout. HTTP paths are unchanged. Java was not changed."
+  },
+  {
+    "timestamp": "2026-12-15T03:44:11Z",
+    "stage": "TESTING",
+    "action_taken": "mvn clean test in backend/ exited 0. JaCoCo bundle line ratio 0.867549668874172 (262 covered, 40 missed) from backend/target/site/jacoco/jacoco.csv.",
+    "upstream_dependency": "specs/greenfield/TESTING_PLAN.md",
+    "rationale": "The plan requires a green suite and a line ratio of at least 0.80 on the current tree, including department metadata on user rows and a department filter that also keeps Global policies. Tests used doubles and did not call OpenAI, PostgreSQL, or MySQL."
+  }
+]
