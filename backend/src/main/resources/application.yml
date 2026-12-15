@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:file:../.env[.properties]
+  application:
+    name: ldap-contentful-mock-rag
+  datasource:
+    url: jdbc:postgresql://localhost:5432/enterprise_db
+    username: ${PG_USER:admin}
+    password: ${PG_PASSWORD:secret}
+    driver-class-name: org.postgresql.Driver
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: gpt-4o
+          temperature: 0
+      embedding:
+        options:
+          model: text-embedding-3-small
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1536
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+
+app:
+  mysql:
+    url: "jdbc:mysql://localhost:3307/ldap_directory?sslMode=DISABLED&allowPublicKeyRetrieval=true"
+    username: ${MYSQL_USER:sim}
+    password: ${MYSQL_PASSWORD:secret}

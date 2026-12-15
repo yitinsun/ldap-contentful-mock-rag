@@ -1,0 +1,13 @@
+---
+description: React store-then-chat client
+globs: frontend/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend
+
+- React 19, Vite, Tailwind 4. HTTP only through `frontend/src/api.ts`, and only the paths in `specs/contracts/http.md`.
+- The page shows one panel. It opens on the dialogue panel, which can switch to the store panel immediately. Both panels use the forest photograph. Store cards are parchment `#f4efe4`. Save and index buttons are `#1f6f5b`.
+- User bubbles are `#1f6f5b`. Assistant bubbles are parchment `#f4efe4`. Do not switch these back to indigo or cyan.
+- Save buttons call record endpoints only. The index button is the only control that calls `POST /api/rag/index`.
+- Show citation tags returned by `POST /api/chat` under the assistant reply.

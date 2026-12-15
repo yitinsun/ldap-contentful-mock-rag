@@ -1,0 +1,43 @@
+AGENTS.md
+SDLC_AUDIT_LOG.json
+SDLC_METRICS.json
+GATE2_APPROVAL.txt                 # human writes this before an HTTP-contract change; do not invent the signature
+├── .assets/
+│   ├── RAG-pipelines-implementation.md  # design input: Java 21 RAG, live LDAP and Contentful
+│   ├── RAG-pipelines-simulation.md      # design input: MySQL 8 stands in for LDAP and Contentful
+│   ├── Chatbot-Guidelines.md            # page brochure; does not add paths
+│   ├── SDD-Summary-Report.md            # judges the tree; does not generate code
+│   └── SDD-Structure.txt                # this map; specs win when a design note disagrees
+├── .cursor/
+│   ├── rules/
+│   │   ├── 00-lifecycle.mdc             # alwaysApply: contract lock, tests, no secrets in logs
+│   │   ├── 10-backend-java.mdc          # globs: backend/**
+│   │   └── 20-frontend-react.mdc        # globs: frontend/**/*.{ts,tsx}
+│   └── skills/
+│       └── access-rag-sdlc/SKILL.md     # opt-in; read specs before editing product code
+├── specs/
+│   ├── greenfield/                      # these files generate the backend
+│   │   ├── PRD.md                       # store records, then POST /api/rag/index, then POST /api/chat
+│   │   ├── SYSTEM_DESIGN.md             # RecordStoreService, RagPipelineService, GroundedChatService
+│   │   ├── TECH_STACK.md                # Java 21, Boot 4.1.1, Spring AI 2.0.1, PostgreSQL pgvector, MySQL 8
+│   │   ├── TESTING_PLAN.md              # unit tests with doubles; JaCoCo line ratio >= 0.80
+│   │   ├── INSTRUCTIONS.md
+│   │   └── ORCHESTRATION_MANIFEST.md
+│   ├── domain/
+│   │   └── glossary.md                  # same words as PRD.md and http.md
+│   ├── contracts/
+│   │   └── http.md                      # same paths and JSON fields as PRD.md
+│   ├── brownfield/
+│   │   ├── recap.md                     # documentation playbook only; no Java
+│   │   └── refactor-ui.md               # one panel at a time; dialogue first; store uses the dialogue style
+│   ├── frontend/                        # React client; uses the HTTP contract
+│   │   ├── PRD.md                       # dialogue first, then store; index stays on the store panel
+│   │   ├── DESIGN.md                    # forest panels, parchment cards, teal and parchment bubbles
+│   │   ├── TECH_STACK.md                # Node, React 19, Vite, Tailwind 4
+│   │   └── TESTING_PLAN.md              # manual checks; no coverage percentage
+│   └── scenarios/
+│       ├── 01-greenfield.md
+│       ├── 02-brownfield.md
+│       └── 03-ambiguous.md              # v1 picks; do not implement a discarded option
+├── backend/                             # Spring Boot app
+└── frontend/                            # React client

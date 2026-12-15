@@ -1,0 +1,26 @@
+---
+description: Gated SDLC — contract lock, stage order, test stop
+alwaysApply: true
+---
+
+# Lifecycle governance
+
+Follow `AGENTS.md`, `.assets/SDD-Structure.txt`, and `specs/greenfield/INSTRUCTIONS.md` + `ORCHESTRATION_MANIFEST.md` on every chat.
+
+## Contract lock
+
+If a task changes paths or error strings in `specs/contracts/http.md`, or adds a backend dependency that `TECH_STACK.md` does not list, stop unless `GATE2_APPROVAL.txt` contains `[APPROVED: …]`. Do not invent the signature. Matching the current contract is allowed.
+
+## Order
+
+Store APIs work before `POST /api/rag/index`. Index works before treating chat as grounded. Do not embed inside a record save.
+
+On test failure: fix code, never `@Disabled` / `@Ignore`, max 3 retries, then stop. Do not invent a JaCoCo ratio. Read it from `backend/target/site/jacoco/jacoco.csv` after `mvn clean test`.
+
+## Secrets
+
+Do not write `OPENAI_API_KEY`, `PG_PASSWORD`, or `MYSQL_PASSWORD` values into the audit log, metrics, or scenario Outputs.
+
+## Frontend
+
+`specs/frontend/` and `20-frontend-react.mdc` bind the React client. The client does not add routes.
