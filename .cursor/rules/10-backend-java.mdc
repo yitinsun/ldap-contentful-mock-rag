@@ -1,0 +1,16 @@
+---
+description: Java 21 Spring AI access RAG backend
+globs: backend/**
+alwaysApply: false
+---
+
+# Backend
+
+- Java 21, Spring Boot 4.1.1, Spring AI 2.0.1. Dependencies are only those in `specs/greenfield/TECH_STACK.md`.
+- Package `com.agenticai.accessrag`.
+- PostgreSQL is the primary datasource and the pgvector index. MySQL is `mysqlJdbcTemplate` / `mysqlTx` only.
+- Record saves must not call `VectorStore` or the chat model.
+- `RagPipelineService` deletes a source's vectors before adding the replacement chunks.
+- `GroundedChatService` rejects a blank message and an illegal department before search.
+- Error strings stay exactly as in `specs/contracts/http.md`.
+- Tests use doubles. Do not point tests at localhost databases or OpenAI.
